@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.xls*
+!RPA_exemplo.xlsx
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+.vscode/
+.pytest_cache/
