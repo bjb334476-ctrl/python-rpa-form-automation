@@ -2,6 +2,16 @@
 
 O robô lê contatos no Excel, preenche um Google Forms com Playwright e aguarda a conferência do operador. **Cada Enter no terminal envia uma resposta real.** O robô só registra o contato no relatório XLS depois de encontrar a mensagem “Sua resposta foi registrada.”.
 
+## Conceitos aplicados
+
+Durante o desenvolvimento, apliquei conceitos de **programação orientada a objetos**, **modularização** e **encapsulamento**. Distribuí as responsabilidades entre as classes `Configuracoes`, `Planilha`, `Navegador` e `Formulario`, cada uma em seu próprio módulo. Por exemplo, `Formulario.preencher_contato()` reúne o preenchimento dos campos e a seleção do estado em uma única chamada.
+
+Também apliquei três práticas para tornar a automação mais confiável.
+
+- **Validação de dados** — A classe `Planilha` verifica se o Excel contém as colunas obrigatórias antes de abrir o navegador.
+- **Tratamento de exceções** — Se o prazo de confirmação do envio expirar, o robô interrompe o processamento e orienta o operador a conferir as respostas antes de reenviar.
+- **Gerenciamento de recursos** — A classe `Navegador` usa `try/finally` para fechar o Chromium mesmo quando ocorre um erro durante o processamento.
+
 ## Como executar no Windows
 
 Use Python 3.11 ou superior. No PowerShell, dentro da pasta do projeto, execute os comandos abaixo na primeira configuração.
